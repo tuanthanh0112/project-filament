@@ -26,6 +26,6 @@
         "axios": "^1.9.0",
         "dompurify": "^3.2.3",
         "flowbite-react": "^0.10.2",
-        "react-syntax-highlighter": "^15.6.1"
+        "react-syntax-highlighter": "^16.1.1"
     }
 }

@@ -3,11 +3,13 @@
 namespace App\Policies;
 
 use App\Models\User;
-use App\Models\category;
-use Illuminate\Auth\Access\Response;
+use App\Models\Category;
+use Illuminate\Auth\Access\HandlesAuthorization;
 
 class CategoryPolicy
 {
+    use HandlesAuthorization;
+
     /**
      * Determine whether the user can view any models.
      */
@@ -19,7 +21,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, category $category): bool
+    public function view(User $user, Category $category): bool
     {
         return $user->can('view_category');
     }
@@ -35,7 +37,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, category $category): bool
+    public function update(User $user, Category $category): bool
     {
         return $user->can('update_category');
     }
@@ -43,24 +45,64 @@ class CategoryPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, category $category): bool
+    public function delete(User $user, Category $category): bool
     {
         return $user->can('delete_category');
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Determine whether the user can bulk delete.
      */
-    public function restore(User $user, category $category): bool
+    public function deleteAny(User $user): bool
+    {
+        return $user->can('delete_any_category');
+    }
+
+    /**
+     * Determine whether the user can permanently delete.
+     */
+    public function forceDelete(User $user, Category $category): bool
+    {
+        return $user->can('force_delete_category');
+    }
+
+    /**
+     * Determine whether the user can permanently bulk delete.
+     */
+    public function forceDeleteAny(User $user): bool
+    {
+        return $user->can('force_delete_any_category');
+    }
+
+    /**
+     * Determine whether the user can restore.
+     */
+    public function restore(User $user, Category $category): bool
     {
         return $user->can('restore_category');
     }
 
     /**
-     * Determine whether the user can permanently delete the model.
+     * Determine whether the user can bulk restore.
      */
-    public function forceDelete(User $user, category $category): bool
+    public function restoreAny(User $user): bool
     {
-        return $user->can('force_delete_category');
+        return $user->can('restore_any_category');
+    }
+
+    /**
+     * Determine whether the user can replicate.
+     */
+    public function replicate(User $user, Category $category): bool
+    {
+        return $user->can('replicate_category');
+    }
+
+    /**
+     * Determine whether the user can reorder.
+     */
+    public function reorder(User $user): bool
+    {
+        return $user->can('reorder_category');
     }
 }
